@@ -47,13 +47,22 @@ PlanetMiner AI aims to simplify this process through an interactive platform for
 
 ## 6. Dataset
 
-The project uses a CRISM hyperspectral observation:
+PlanetMiner AI uses hyperspectral observations from the Compact Reconnaissance Imaging Spectrometer for Mars (CRISM), an instrument aboard NASA's Mars Reconnaissance Orbiter (MRO).
 
-`frt0001cab0_07_if163j_mtr3`
+**Observation ID:** `frt0001cab0_07_if163j_mtr3`
 
-The dataset contains an ENVI image file (`.img`) and its corresponding header file (`.hdr`).
+**Observation dimensions:**
+- 587 rows
+- 725 columns
+- 489 spectral bands
 
-The observation used in the prototype has 587 rows, 725 columns and 489 spectral bands.
+**Dataset availability:**
+
+The original CRISM `.img` hyperspectral data file is approximately 793 MB and is not included in this GitHub repository because GitHub restricts individual files larger than 100 MB in standard Git repositories.
+
+The corresponding `.hdr` metadata file and available preview and analysis files are included.
+
+To run the complete hyperspectral analysis, obtain the matching original CRISM `.img` dataset and place it in the `data/crism/` directory alongside its corresponding `.hdr` file.
 
 ## 7. Working Principle
 
@@ -65,26 +74,33 @@ The observation used in the prototype has 587 rows, 725 columns and 489 spectral
 6. Calculate spectral similarity using the SAM algorithm.
 7. Display the analysis through the Streamlit dashboard.
 
-## 8. Spectral Angle Mapper
+## 8. Spectral Angle Mapper (SAM)
 
 The Spectral Angle Mapper measures the angular similarity between two spectral vectors.
 
-Formula:
+**Formula:**
 
 α = cos⁻¹ [(A · B) / (||A|| × ||B||)]
 
-A smaller spectral angle indicates greater similarity between the two spectra. It does not independently confirm mineral identity.
+Where:
+- A represents the observed spectral vector.
+- B represents the reference spectral vector.
+- α represents the spectral angle between the two vectors.
 
-**Note:** The current mineral reference CSV contains illustrative synthetic values. Therefore, the current comparison is experimental and should not be treated as scientifically validated mineral identification.
+A smaller spectral angle indicates greater similarity between the two spectra. However, spectral similarity alone does not confirm mineral identity.
+
+**Important Note:** The current mineral reference CSV contains illustrative synthetic values. Therefore, the current comparison is experimental and should not be treated as scientifically validated mineral identification.
 
 ## 9. Project Structure
 
 ```text
-PLANETMINER-AI/
+PLANETMINER-GITHUB/
 │
 ├── app.py
 ├── README.md
 ├── requirements.txt
+├── .gitignore
+├── .gitattributes
 │
 ├── assets/
 │   └── 2k_mars.jpg
@@ -92,48 +108,71 @@ PLANETMINER-AI/
 ├── data/
 │   ├── mineral_spectra.csv
 │   └── crism/
-│       ├── frt0001cab0_07_if163j_mtr3.img
-│       └── frt0001cab0_07_if163j_mtr3.hdr
+│       ├── frt0001cab0_07_if163j_mtr3.hdr
+│       └── [CRISM .img file - downloaded separately]
 │
 └── src/
     ├── main.py
     ├── mineral_analysis.py
-    ├── mineral_mapping.py
     ├── read_crism.py
     ├── plot_spectrum.py
     ├── prepare_spectra.py
     └── sam_analysis.py
 ```
 
+*Note: The `.img` file is intentionally excluded from GitHub because of its large size. The original local dataset is retained separately.*
+
 ## 10. Installation and Execution
+
+### Prerequisites
+
+- Python 3.10 or later
+- Git
+- Visual Studio Code (recommended)
 
 ### Step 1: Clone the repository
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd PLANETMINER-AI
+git clone https://github.com/meimei-bot/PLANETMINER-GITHUB.git
+cd PLANETMINER-GITHUB
 ```
 
-### Step 2: Install dependencies
+### Step 2: Create a virtual environment
+
+```bash
+python -m venv .venv
+```
+
+### Step 3: Activate the environment
+
+**Windows:**
+
+```bash
+.venv\Scripts\activate
+```
+
+### Step 4: Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 3: Run the application
+### Step 5: Run the application
 
 ```bash
 streamlit run app.py
 ```
 
-Open the local URL displayed in the terminal.
+The application will open in your default web browser.
+
+**Dataset requirement:** Complete hyperspectral analysis requires the matching CRISM `.img` file and its `.hdr` metadata file in `data/crism/`. Some dashboard features may work without the original dataset, depending on their data requirements.
 
 ## 11. Current Limitations
 
 - The mineral reference spectra are illustrative synthetic values.
 - SAM provides spectral similarity, not confirmed mineral identification.
 - The current prototype does not include a trained AI classifier.
-- Uncertainty estimation and validated mineral mapping are future developments.
+- Uncertainty estimation and scientifically validated mineral mapping are future developments.
 - The 3D Mars globe uses a surface texture for visualisation.
 
 ## 12. Future Scope
@@ -163,4 +202,5 @@ PlanetMiner AI demonstrates an interactive approach to exploring Martian hypersp
 
 **Project Name:** PlanetMiner AI  
 **Domain:** Space Technology  
-**Application Type:** Software-Based Prototype
+**Application Type:** Software-Based Prototype  
+**GitHub Repository:** https://github.com/meimei-bot/PLANETMINER-GITHUB
