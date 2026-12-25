@@ -1,0 +1,17 @@
+
+mineral,wavelength,reflectance
+Olivine,1000,0.35
+Olivine,1200,0.30
+Olivine,1400,0.22
+Olivine,1600,0.18
+Olivine,1800,0.28
+Pyroxene,1000,0.32
+Pyroxene,1200,0.25
+Pyroxene,1400,0.19
+Pyroxene,1600,0.27
+Pyroxene,1800,0.34
+Hydrated_Mineral,1000,0.30
+Hydrated_Mineral,1200,0.32
+Hydrated_Mineral,1400,0.25
+Hydrated_Mineral,1600,0.20
+Hydrated_Mineral,1800,0.16
